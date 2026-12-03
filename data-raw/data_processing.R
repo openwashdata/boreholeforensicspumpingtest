@@ -80,18 +80,3 @@ readr::write_csv(boreholeforensicspumpingtest,
 
 openxlsx::write.xlsx(boreholeforensicspumpingtest,
                      here::here("inst", "extdata", paste0("boreholeforensicspumpingtest", ".xlsx")))
-
-# Create the plot for Static Water Level by Year
-# Extract year from date_of_test
-boreholeforensicspumpingtest <- boreholeforensicspumpingtest |>
-  mutate(year = year(date_of_test))
-
-# Plot a graph
-ggplot(boreholeforensicspumpingtest, aes(x = year, y = static_water_level)) +
-  geom_point() +
-  theme_minimal() +
-  labs(
-    title = "Static Water Level by Year",
-    x = "Year",
-    y = "Static Water Level (m below reference point)"
-  )

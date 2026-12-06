@@ -6,11 +6,11 @@
   "name": "Borehole Forensics 4 - Pumping Test Data 2018-2024",
   "alternateName": "boreholeforensicspumpingtest",
   "description": "This dataset contains borehole forensic pumping test data, capturing key parameters related to groundwater extraction, borehole performance, and water quality assessments. It includes information on the test conditions, water levels, pumping rates, flow measurement methods, and water quality indicators such as pH, turbidity, and electrical conductivity. The dataset also documents permissions granted for testing, equipment used, and observations on borehole performance.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "url": "https://github.com/openwashdata/boreholeforensicspumpingtest",
   "sameAs": "https://doi.org/10.5281/zenodo.15800110",
   "identifier": "10.5281/zenodo.15800110",
-  "datePublished": "2025-03-05",
+  "datePublished": "2026-12-09",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "isAccessibleForFree": true,
   "creator": [
@@ -45,7 +45,22 @@
   "publisher": {
     "@type": "Organization",
     "name": "openwashdata",
-    "url": "https://openwashdata.org"
+    "url": "https://openwashdata.org",
+    "parentOrganization": {
+      "@type": "Organization",
+      "name": "Global Health Engineering",
+      "url": "https://ghe.ethz.ch/",
+      "parentOrganization": {
+        "@type": "Organization",
+        "@id": "https://ror.org/03zqk4w67",
+        "name": "Institute of Design, Materials and Fabrication",
+        "parentOrganization": {
+          "@type": "Organization",
+          "@id": "https://ror.org/05a28rw58",
+          "name": "ETH Zurich"
+        }
+      }
+    }
   },
   "includedInDataCatalog": {
     "@type": "DataCatalog",
@@ -66,17 +81,17 @@
     {
       "@type": "PropertyValue",
       "name": "latitude",
-      "description": "Latitude coordinate of the water point."
+      "description": "Latitude of the water point in decimal degrees, rounded to two decimal places (about 1 km)."
     },
     {
       "@type": "PropertyValue",
       "name": "longitude",
-      "description": "Longitude coordinate of the water point."
+      "description": "Longitude of the water point in decimal degrees, rounded to two decimal places (about 1 km)."
     },
     {
       "@type": "PropertyValue",
       "name": "name",
-      "description": "Name of the water point or borehole."
+      "description": "Name of the water point or borehole. A name that was the name of a private person is replaced by \"Borehole (name withheld)\"."
     },
     {
       "@type": "PropertyValue",
@@ -86,7 +101,7 @@
     {
       "@type": "PropertyValue",
       "name": "description",
-      "description": "A brief description of the water point."
+      "description": "A brief description of where the water point is. Text that referred to the home or business of a private person is replaced by a neutral label, for example \"Near a private house\"."
     },
     {
       "@type": "PropertyValue",
@@ -279,13 +294,13 @@
       "@type": "DataDownload",
       "name": "boreholeforensicspumpingtest.csv",
       "encodingFormat": "text/csv",
-      "contentUrl": "https://raw.githubusercontent.com/openwashdata/boreholeforensicspumpingtest/main/inst/extdata/boreholeforensicspumpingtest.csv"
+      "contentUrl": "https://raw.githubusercontent.com/openwashdata/boreholeforensicspumpingtest/v0.1.1/inst/extdata/boreholeforensicspumpingtest.csv"
     },
     {
       "@type": "DataDownload",
       "name": "boreholeforensicspumpingtest.xlsx",
       "encodingFormat": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-      "contentUrl": "https://raw.githubusercontent.com/openwashdata/boreholeforensicspumpingtest/main/inst/extdata/boreholeforensicspumpingtest.xlsx"
+      "contentUrl": "https://raw.githubusercontent.com/openwashdata/boreholeforensicspumpingtest/v0.1.1/inst/extdata/boreholeforensicspumpingtest.xlsx"
     }
   ]
 }
@@ -297,7 +312,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">boreholeforensicspumpingtest</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -334,119 +349,137 @@
 
     <div class="section level2">
     <h2 id="format">Format<a class="anchor" aria-label="anchor" href="#format"></a></h2>
-    <p>A tibble with 445 rows and 38 variables</p><dl><dt>date_of_survey_or_test</dt>
-<dd><p>Date on which the borehole pumping test was conducted.</p></dd>
+    <p>A tibble with 203 rows and 44 variables</p><dl><dt>date_of_test</dt>
+<dd><p>Date the borehole pumping test was conducted.</p></dd>
 
-<dt>is_it_possible_to_complete_pumping_test</dt>
-<dd><p>Indicates whether the pumping test was successfully completed.</p></dd>
+<dt>administrative_region</dt>
+<dd><p>Geographic region where the water point is located.</p></dd>
 
-<dt>specify_why_not_possible_to_complete_pumping_test</dt>
+<dt>latitude</dt>
+<dd><p>Latitude of the water point in decimal degrees, rounded to two decimal places (about 1 km).</p></dd>
+
+<dt>longitude</dt>
+<dd><p>Longitude of the water point in decimal degrees, rounded to two decimal places (about 1 km).</p></dd>
+
+<dt>name</dt>
+<dd><p>Name of the water point or borehole. A name that was the name of a private person is replaced by "Borehole (name withheld)".</p></dd>
+
+<dt>type_of_waterpoint</dt>
+<dd><p>Classification of the water point.</p></dd>
+
+<dt>description</dt>
+<dd><p>A brief description of where the water point is. Text that referred to the home or business of a private person is replaced by a neutral label, for example "Near a private house".</p></dd>
+
+<dt>type_of_test</dt>
+<dd><p>Type of pumping test conducted on the borehole.</p></dd>
+
+<dt>pumping_test_possible</dt>
+<dd><p>Indicates if the pumping test was successfully completed.</p></dd>
+
+<dt>pumping_test_not_possible_reason</dt>
 <dd><p>Reason why the pumping test could not be completed, if applicable.</p></dd>
 
 <dt>water_point_committee_permission</dt>
-<dd><p>Whether permission was granted by the water point committee to conduct the test.</p></dd>
+<dd><p>Indicates whether the water point committee approved the test.</p></dd>
 
 <dt>district_water_office_permission</dt>
-<dd><p>Whether permission was granted by the district water office to conduct the test.</p></dd>
+<dd><p>Indicates whether the district water office approved the test.</p></dd>
 
-<dt>type_of_test</dt>
-<dd><p>The type of pumping test performed on the borehole.</p></dd>
-
-<dt>static_water_level_metres_below_reference_point_before_start_of_test</dt>
-<dd><p>Water level below the reference point before the start of the test (in meters).</p></dd>
+<dt>static_water_level</dt>
+<dd><p>Water level below the reference point before the test started (in meters).</p></dd>
 
 <dt>water_level_reference_point</dt>
-<dd><p>The reference point used to measure water level (e.g., top of casing, ground level).</p></dd>
+<dd><p>Reference point used to measure the water level.</p></dd>
 
 <dt>other_water_level_reference_point</dt>
-<dd><p>Additional reference point used for measuring water level, if applicable.</p></dd>
+<dd><p>Additional reference point for measuring water level, if applicable.</p></dd>
 
-<dt>reference_level_above_or_below_ground_level_in_miters</dt>
+<dt>reference_level</dt>
 <dd><p>Measurement of the reference level relative to ground level (in meters).</p></dd>
 
-<dt>pump_intake_depth_in_miters</dt>
-<dd><p>Depth at which the pump intake is placed within the borehole (in meters).</p></dd>
+<dt>pump_intake_depth</dt>
+<dd><p>Depth of the pump intake within the borehole (in meters).</p></dd>
 
-<dt>total_hole_depth_in_miters</dt>
+<dt>total_hole_depth</dt>
 <dd><p>Total depth of the borehole (in meters).</p></dd>
 
 <dt>was_a_water_level_logger_used</dt>
-<dd><p>Indicates whether a water level logger was used to record measurements.</p></dd>
+<dd><p>Indicates if a water level logger was used during the test.</p></dd>
 
 <dt>was_a_flow_meter_used</dt>
-<dd><p>Indicates whether a flow meter was used during the test.</p></dd>
+<dd><p>Indicates if a flow meter was used during the pumping test.</p></dd>
 
 <dt>other_flow_meter_used</dt>
-<dd><p>Whether an alternative flow meter was used during the test.</p></dd>
+<dd><p>Indicates if an alternative flow meter was used during the test.</p></dd>
 
 <dt>bucket_size_in_litres</dt>
-<dd><p>Capacity of the bucket used for manual flow measurements (in liters).</p></dd>
+<dd><p>Volume of the bucket used for manual flow measurements (in liters).</p></dd>
 
 <dt>index_1</dt>
-<dd><p>A logical index variable for internal tracking.</p></dd>
+<dd><p>Internal logical index variable for tracking purposes.</p></dd>
 
 <dt>time_in_mins</dt>
-<dd><p>Whether time was recorded in minutes during the test.</p></dd>
+<dd><p>Indicates if time was recorded in minutes during the test.</p></dd>
 
 <dt>water_level_in_mbrp</dt>
-<dd><p>Whether the water level was measured in meters below reference point.</p></dd>
+<dd><p>Indicates if the water level was measured in meters below the reference point.</p></dd>
 
 <dt>flowmeter_total</dt>
-<dd><p>Whether the total flowmeter reading was recorded.</p></dd>
+<dd><p>Indicates if the total flowmeter reading was recorded.</p></dd>
 
 <dt>flow_rate_in_liters_per_second</dt>
-<dd><p>Whether the flow rate was measured in liters per second.</p></dd>
+<dd><p>Indicates if the flow rate was measured in liters per second.</p></dd>
 
 <dt>flow_rate_method</dt>
-<dd><p>Whether the method used to measure flow rate was recorded.</p></dd>
+<dd><p>Indicates if the method for measuring flow rate was recorded.</p></dd>
 
 <dt>index_2</dt>
-<dd><p>A second logical index variable for internal tracking.</p></dd>
+<dd><p>A second internal logical index variable for tracking purposes.</p></dd>
 
 <dt>time_of_sample_in_min</dt>
-<dd><p>Whether the sampling time was recorded in minutes.</p></dd>
+<dd><p>Indicates if the sampling time was recorded in minutes.</p></dd>
 
 <dt>ec_in_ms_per_cm</dt>
-<dd><p>Whether electrical conductivity (EC) in millisiemens per centimeter was recorded.</p></dd>
+<dd><p>Indicates if electrical conductivity (EC) was measured in millisiemens per centimeter.</p></dd>
 
 <dt>tds_ppt</dt>
-<dd><p>Whether total dissolved solids (TDS) in parts per thousand (ppt) were recorded.</p></dd>
+<dd><p>Indicates if total dissolved solids (TDS) were recorded in parts per thousand (ppt).</p></dd>
 
 <dt>temperature_in_celcius</dt>
-<dd><p>Whether water temperature in degrees Celsius was recorded.</p></dd>
+<dd><p>Indicates if the temperature of the water was recorded in degrees Celsius.</p></dd>
 
 <dt>ph</dt>
-<dd><p>Whether pH of the water was measured.</p></dd>
+<dd><p>Indicates if the pH level of the water was measured.</p></dd>
 
 <dt>turbidity_ntu</dt>
-<dd><p>Whether turbidity in nephelometric turbidity units (NTU) was measured.</p></dd>
+<dd><p>Indicates if turbidity was measured in nephelometric turbidity units (NTU).</p></dd>
 
 <dt>Imhoff_cone_cubic_centimeter_per_liter</dt>
-<dd><p>Whether sediment concentration was measured using an Imhoff cone.</p></dd>
+<dd><p>Indicates if sediment concentration was measured using an Imhoff cone.</p></dd>
 
-<dt>did_water_level_stabilise_while_pumping_at_0.25_liters_per_second</dt>
-<dd><p>Whether the water level stabilized while pumping at 0.25 liters per second.</p></dd>
+<dt>water_level_stabilised</dt>
+<dd><p>Indicates if the water level stabilized during pumping at 0.25 liters per second.</p></dd>
 
-<dt>established_dwl_at_0.25l_per_second_m</dt>
-<dd><p>Depth to the water level (DWL) at 0.25 liters per second pumping rate (in meters).</p></dd>
+<dt>dwl_at_0.25lps</dt>
+<dd><p>Depth to the water level at a 0.25 liters per second pumping rate (in meters).</p></dd>
 
-<dt>maximum_successful_pumping_rate_in_liters_per_second</dt>
-<dd><p>Highest pumping rate successfully achieved during the test (in liters per second).</p></dd>
+<dt>max_pumping_rate</dt>
+<dd><p>Maximum pumping rate successfully achieved during the test (in liters per second).</p></dd>
 
-<dt>dwl_at_maximum_pumping_rate</dt>
+<dt>dwl_at_max_rate</dt>
 <dd><p>Depth to the water level at the maximum pumping rate (in meters).</p></dd>
 
 <dt>silt_ejected_during_test</dt>
-<dd><p>Whether silt was observed being ejected from the borehole during the test.</p></dd>
+<dd><p>Indicates whether silt was observed being ejected from the borehole during the test.</p></dd>
 
-<dt>did_the_borehole_pass_a_pumping_test</dt>
-<dd><p>Whether the borehole passed the pumping test based on performance criteria.</p></dd>
+<dt>borehole_passed</dt>
+<dd><p>Indicates if the borehole passed the pumping test based on performance criteria.</p></dd>
 
-<dt>specify_other_borehole_pass_a_pumping_test</dt>
-<dd><p>Additional details on the borehole's performance in the pumping test.</p></dd>
+<dt>other_borehole_pass_reason</dt>
+<dd><p>Additional explanation regarding the boreholes performance in the pumping test, if applicable.</p></dd>
 
 <dt>comments_on_pumping_test</dt>
-<dd><p>Additional comments or observations about the pumping test.</p></dd>
+<dd><p>Additional comments or observations regarding the pumping test.</p></dd>
 
 
 </dl></div>

@@ -6,11 +6,11 @@
   "name": "Borehole Forensics 4 - Pumping Test Data 2018-2024",
   "alternateName": "boreholeforensicspumpingtest",
   "description": "This dataset contains borehole forensic pumping test data, capturing key parameters related to groundwater extraction, borehole performance, and water quality assessments. It includes information on the test conditions, water levels, pumping rates, flow measurement methods, and water quality indicators such as pH, turbidity, and electrical conductivity. The dataset also documents permissions granted for testing, equipment used, and observations on borehole performance.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "url": "https://github.com/openwashdata/boreholeforensicspumpingtest",
   "sameAs": "https://doi.org/10.5281/zenodo.15800110",
   "identifier": "10.5281/zenodo.15800110",
-  "datePublished": "2025-03-05",
+  "datePublished": "2026-12-09",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "isAccessibleForFree": true,
   "creator": [
@@ -45,7 +45,22 @@
   "publisher": {
     "@type": "Organization",
     "name": "openwashdata",
-    "url": "https://openwashdata.org"
+    "url": "https://openwashdata.org",
+    "parentOrganization": {
+      "@type": "Organization",
+      "name": "Global Health Engineering",
+      "url": "https://ghe.ethz.ch/",
+      "parentOrganization": {
+        "@type": "Organization",
+        "@id": "https://ror.org/03zqk4w67",
+        "name": "Institute of Design, Materials and Fabrication",
+        "parentOrganization": {
+          "@type": "Organization",
+          "@id": "https://ror.org/05a28rw58",
+          "name": "ETH Zurich"
+        }
+      }
+    }
   },
   "includedInDataCatalog": {
     "@type": "DataCatalog",
@@ -66,17 +81,17 @@
     {
       "@type": "PropertyValue",
       "name": "latitude",
-      "description": "Latitude coordinate of the water point."
+      "description": "Latitude of the water point in decimal degrees, rounded to two decimal places (about 1 km)."
     },
     {
       "@type": "PropertyValue",
       "name": "longitude",
-      "description": "Longitude coordinate of the water point."
+      "description": "Longitude of the water point in decimal degrees, rounded to two decimal places (about 1 km)."
     },
     {
       "@type": "PropertyValue",
       "name": "name",
-      "description": "Name of the water point or borehole."
+      "description": "Name of the water point or borehole. A name that was the name of a private person is replaced by \"Borehole (name withheld)\"."
     },
     {
       "@type": "PropertyValue",
@@ -86,7 +101,7 @@
     {
       "@type": "PropertyValue",
       "name": "description",
-      "description": "A brief description of the water point."
+      "description": "A brief description of where the water point is. Text that referred to the home or business of a private person is replaced by a neutral label, for example \"Near a private house\"."
     },
     {
       "@type": "PropertyValue",
@@ -279,13 +294,13 @@
       "@type": "DataDownload",
       "name": "boreholeforensicspumpingtest.csv",
       "encodingFormat": "text/csv",
-      "contentUrl": "https://raw.githubusercontent.com/openwashdata/boreholeforensicspumpingtest/main/inst/extdata/boreholeforensicspumpingtest.csv"
+      "contentUrl": "https://raw.githubusercontent.com/openwashdata/boreholeforensicspumpingtest/v0.1.1/inst/extdata/boreholeforensicspumpingtest.csv"
     },
     {
       "@type": "DataDownload",
       "name": "boreholeforensicspumpingtest.xlsx",
       "encodingFormat": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-      "contentUrl": "https://raw.githubusercontent.com/openwashdata/boreholeforensicspumpingtest/main/inst/extdata/boreholeforensicspumpingtest.xlsx"
+      "contentUrl": "https://raw.githubusercontent.com/openwashdata/boreholeforensicspumpingtest/v0.1.1/inst/extdata/boreholeforensicspumpingtest.xlsx"
     }
   ]
 }
@@ -297,7 +312,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">boreholeforensicspumpingtest</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -323,6 +338,18 @@
     </div>
 
     <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.1.1" id="boreholeforensicspumpingtest-011">boreholeforensicspumpingtest 0.1.1<a class="anchor" aria-label="anchor" href="#boreholeforensicspumpingtest-011"></a></h2>
+<ul><li>Data protection: the published data are reduced. No rows or columns are removed.</li>
+<li>
+<code>latitude</code> and <code>longitude</code> are rounded to two decimal places (about 1 km). Earlier versions held them at a precision of about one metre.</li>
+<li>
+<code>description</code>: in 14 rows, text that tied a water point to the home or business of a private person is replaced by a neutral label (“Near a private house”, “Near a maize mill”).</li>
+<li>
+<code>name</code>: in one row, a water point name that was the name of a private person is replaced by “Borehole (name withheld)”.</li>
+<li>The raw file in <code>data-raw/</code> is the reduced file. The precise raw file is no longer part of the repository.</li>
+<li>The dictionary and the documentation describe the reduced columns. The documentation now lists the 44 variables and 203 rows of the data (it described an earlier file before).</li>
+</ul></div>
+    <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.0" id="boreholeforensicspumpingtest-010">boreholeforensicspumpingtest 0.1.0<a class="anchor" aria-label="anchor" href="#boreholeforensicspumpingtest-010"></a></h2>
 <ul><li>Initial CRAN release</li>
 <li>Contains borehole forensic pumping test data from 2018-2024</li>
@@ -332,7 +359,8 @@
 <li>Updated and sanitized data processing pipeline</li>
 <li>Standardized column names and date formatting</li>
 </ul></div>
-  </main></div>
+  </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
+    </nav></aside></div>
 
 
     <footer><div class="pkgdown-footer-left">

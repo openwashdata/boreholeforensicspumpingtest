@@ -15,174 +15,201 @@ boreholeforensicspumpingtest
 
 ## Format
 
-A tibble with 445 rows and 38 variables
+A tibble with 203 rows and 44 variables
 
-- date_of_survey_or_test:
+- date_of_test:
 
-  Date on which the borehole pumping test was conducted.
+  Date the borehole pumping test was conducted.
 
-- is_it_possible_to_complete_pumping_test:
+- administrative_region:
 
-  Indicates whether the pumping test was successfully completed.
+  Geographic region where the water point is located.
 
-- specify_why_not_possible_to_complete_pumping_test:
+- latitude:
+
+  Latitude of the water point in decimal degrees, rounded to two decimal
+  places (about 1 km).
+
+- longitude:
+
+  Longitude of the water point in decimal degrees, rounded to two
+  decimal places (about 1 km).
+
+- name:
+
+  Name of the water point or borehole. A name that was the name of a
+  private person is replaced by "Borehole (name withheld)".
+
+- type_of_waterpoint:
+
+  Classification of the water point.
+
+- description:
+
+  A brief description of where the water point is. Text that referred to
+  the home or business of a private person is replaced by a neutral
+  label, for example "Near a private house".
+
+- type_of_test:
+
+  Type of pumping test conducted on the borehole.
+
+- pumping_test_possible:
+
+  Indicates if the pumping test was successfully completed.
+
+- pumping_test_not_possible_reason:
 
   Reason why the pumping test could not be completed, if applicable.
 
 - water_point_committee_permission:
 
-  Whether permission was granted by the water point committee to conduct
-  the test.
+  Indicates whether the water point committee approved the test.
 
 - district_water_office_permission:
 
-  Whether permission was granted by the district water office to conduct
-  the test.
+  Indicates whether the district water office approved the test.
 
-- type_of_test:
+- static_water_level:
 
-  The type of pumping test performed on the borehole.
-
-- static_water_level_metres_below_reference_point_before_start_of_test:
-
-  Water level below the reference point before the start of the test (in
+  Water level below the reference point before the test started (in
   meters).
 
 - water_level_reference_point:
 
-  The reference point used to measure water level (e.g., top of casing,
-  ground level).
+  Reference point used to measure the water level.
 
 - other_water_level_reference_point:
 
-  Additional reference point used for measuring water level, if
-  applicable.
+  Additional reference point for measuring water level, if applicable.
 
-- reference_level_above_or_below_ground_level_in_miters:
+- reference_level:
 
   Measurement of the reference level relative to ground level (in
   meters).
 
-- pump_intake_depth_in_miters:
+- pump_intake_depth:
 
-  Depth at which the pump intake is placed within the borehole (in
-  meters).
+  Depth of the pump intake within the borehole (in meters).
 
-- total_hole_depth_in_miters:
+- total_hole_depth:
 
   Total depth of the borehole (in meters).
 
 - was_a_water_level_logger_used:
 
-  Indicates whether a water level logger was used to record
-  measurements.
+  Indicates if a water level logger was used during the test.
 
 - was_a_flow_meter_used:
 
-  Indicates whether a flow meter was used during the test.
+  Indicates if a flow meter was used during the pumping test.
 
 - other_flow_meter_used:
 
-  Whether an alternative flow meter was used during the test.
+  Indicates if an alternative flow meter was used during the test.
 
 - bucket_size_in_litres:
 
-  Capacity of the bucket used for manual flow measurements (in liters).
+  Volume of the bucket used for manual flow measurements (in liters).
 
 - index_1:
 
-  A logical index variable for internal tracking.
+  Internal logical index variable for tracking purposes.
 
 - time_in_mins:
 
-  Whether time was recorded in minutes during the test.
+  Indicates if time was recorded in minutes during the test.
 
 - water_level_in_mbrp:
 
-  Whether the water level was measured in meters below reference point.
+  Indicates if the water level was measured in meters below the
+  reference point.
 
 - flowmeter_total:
 
-  Whether the total flowmeter reading was recorded.
+  Indicates if the total flowmeter reading was recorded.
 
 - flow_rate_in_liters_per_second:
 
-  Whether the flow rate was measured in liters per second.
+  Indicates if the flow rate was measured in liters per second.
 
 - flow_rate_method:
 
-  Whether the method used to measure flow rate was recorded.
+  Indicates if the method for measuring flow rate was recorded.
 
 - index_2:
 
-  A second logical index variable for internal tracking.
+  A second internal logical index variable for tracking purposes.
 
 - time_of_sample_in_min:
 
-  Whether the sampling time was recorded in minutes.
+  Indicates if the sampling time was recorded in minutes.
 
 - ec_in_ms_per_cm:
 
-  Whether electrical conductivity (EC) in millisiemens per centimeter
-  was recorded.
+  Indicates if electrical conductivity (EC) was measured in millisiemens
+  per centimeter.
 
 - tds_ppt:
 
-  Whether total dissolved solids (TDS) in parts per thousand (ppt) were
-  recorded.
+  Indicates if total dissolved solids (TDS) were recorded in parts per
+  thousand (ppt).
 
 - temperature_in_celcius:
 
-  Whether water temperature in degrees Celsius was recorded.
+  Indicates if the temperature of the water was recorded in degrees
+  Celsius.
 
 - ph:
 
-  Whether pH of the water was measured.
+  Indicates if the pH level of the water was measured.
 
 - turbidity_ntu:
 
-  Whether turbidity in nephelometric turbidity units (NTU) was measured.
+  Indicates if turbidity was measured in nephelometric turbidity units
+  (NTU).
 
 - Imhoff_cone_cubic_centimeter_per_liter:
 
-  Whether sediment concentration was measured using an Imhoff cone.
+  Indicates if sediment concentration was measured using an Imhoff cone.
 
-- did_water_level_stabilise_while_pumping_at_0.25_liters_per_second:
+- water_level_stabilised:
 
-  Whether the water level stabilized while pumping at 0.25 liters per
-  second.
+  Indicates if the water level stabilized during pumping at 0.25 liters
+  per second.
 
-- established_dwl_at_0.25l_per_second_m:
+- dwl_at_0.25lps:
 
-  Depth to the water level (DWL) at 0.25 liters per second pumping rate
-  (in meters).
+  Depth to the water level at a 0.25 liters per second pumping rate (in
+  meters).
 
-- maximum_successful_pumping_rate_in_liters_per_second:
+- max_pumping_rate:
 
-  Highest pumping rate successfully achieved during the test (in liters
+  Maximum pumping rate successfully achieved during the test (in liters
   per second).
 
-- dwl_at_maximum_pumping_rate:
+- dwl_at_max_rate:
 
   Depth to the water level at the maximum pumping rate (in meters).
 
 - silt_ejected_during_test:
 
-  Whether silt was observed being ejected from the borehole during the
-  test.
+  Indicates whether silt was observed being ejected from the borehole
+  during the test.
 
-- did_the_borehole_pass_a_pumping_test:
+- borehole_passed:
 
-  Whether the borehole passed the pumping test based on performance
+  Indicates if the borehole passed the pumping test based on performance
   criteria.
 
-- specify_other_borehole_pass_a_pumping_test:
+- other_borehole_pass_reason:
 
-  Additional details on the borehole's performance in the pumping test.
+  Additional explanation regarding the boreholes performance in the
+  pumping test, if applicable.
 
 - comments_on_pumping_test:
 
-  Additional comments or observations about the pumping test.
+  Additional comments or observations regarding the pumping test.
 
 ## Details
 

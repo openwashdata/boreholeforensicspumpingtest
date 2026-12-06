@@ -71,6 +71,12 @@ file from the table below.
 The package provides access to the Borehole Forensics 4 - Pumping Test
 conducted between 2018 and 2024
 
+Since version 0.1.1 the data are published in a reduced form to protect
+private persons: `latitude` and `longitude` are rounded to two decimal
+places (about 1 km), and text in `name` and `description` that referred
+to a private person is replaced by a neutral label. The raw file in
+`data-raw/` is the reduced file.
+
 ``` r
 
 library(boreholeforensicspumpingtest)
@@ -101,11 +107,11 @@ For an overview of the variable names, see the following table.
 |:---|:---|:---|
 | date_of_test | Date | Date the borehole pumping test was conducted. |
 | administrative_region | character | Geographic region where the water point is located. |
-| latitude | numeric | Latitude coordinate of the water point. |
-| longitude | numeric | Longitude coordinate of the water point. |
-| name | character | Name of the water point or borehole. |
+| latitude | numeric | Latitude of the water point in decimal degrees, rounded to two decimal places (about 1 km). |
+| longitude | numeric | Longitude of the water point in decimal degrees, rounded to two decimal places (about 1 km). |
+| name | character | Name of the water point or borehole. A name that was the name of a private person is replaced by “Borehole (name withheld)”. |
 | type_of_waterpoint | character | Classification of the water point. |
-| description | character | A brief description of the water point. |
+| description | character | A brief description of where the water point is. Text that referred to the home or business of a private person is replaced by a neutral label, for example “Near a private house”. |
 | type_of_test | character | Type of pumping test conducted on the borehole. |
 | pumping_test_possible | character | Indicates if the pumping test was successfully completed. |
 | pumping_test_not_possible_reason | character | Reason why the pumping test could not be completed, if applicable. |
@@ -181,25 +187,24 @@ Please cite this package using:
 ``` r
 
 citation("boreholeforensicspumpingtest")
-#> Um Paket 'boreholeforensicspumpingtest' in Publikationen zu zitieren,
-#> nutzen Sie bitte:
+#> To cite package 'boreholeforensicspumpingtest' in publications use:
 #> 
-#>   Mhango E, Paterson F, Kumpukwe P (2025).
+#>   Mhango E, Paterson F, Kumpukwe P (2026).
 #>   "boreholeforensicspumpingtest: Borehole Forensics 4 - Pumping Test
 #>   Data 2018-2024." doi:10.5281/zenodo.15800110
-#>   <https://doi.org/10.5281/zenodo.15800110>,
+#>   <https://doi.org/10.5281/zenodo.15800110>.
 #>   <https://github.com/openwashdata/boreholeforensicspumpingtest>.
 #> 
-#> Ein BibTeX-Eintrag für LaTeX-Benutzer ist
+#> A BibTeX entry for LaTeX users is
 #> 
-#>   @Misc{mhango_etall:2025,
+#>   @Misc{mhango_etall:2026,
 #>     title = {boreholeforensicspumpingtest: Borehole Forensics 4 - Pumping Test Data 2018-2024},
 #>     author = {Emmanuel Mhango and Finlay Paterson and Paul Kumpukwe},
-#>     year = {2025},
+#>     year = {2026},
 #>     doi = {10.5281/zenodo.15800110},
 #>     url = {https://github.com/openwashdata/boreholeforensicspumpingtest},
 #>     abstract = {This dataset contains borehole forensic pumping test data, capturing key parameters related to groundwater extraction, borehole performance, and water quality assessments. It includes information on the test conditions, water levels, pumping rates, flow measurement methods, and water quality indicators such as pH, turbidity, and electrical conductivity. The dataset also documents permissions granted for testing, equipment used, and observations on borehole performance.},
-#>     version = {0.1.0},
+#>     version = {0.1.1},
 #>   }
 ```
 

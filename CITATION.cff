@@ -1,14 +1,14 @@
-# --------------------------------------------
-# CITATION file created with {cffr} R package
+# ------------------------------------------------
+# CITATION.cff file created with {cffr} R package
 # See also: https://docs.ropensci.org/cffr/
-# --------------------------------------------
+# ------------------------------------------------
  
 cff-version: 1.2.0
 message: 'To cite package "boreholeforensicspumpingtest" in publications use:'
-type: software
+type: dataset
 license: CC-BY-4.0
 title: 'boreholeforensicspumpingtest: Borehole Forensics 4 - Pumping Test Data 2018-2024'
-version: 0.1.0
+version: 0.1.1
 doi: 10.5281/zenodo.15800110
 abstract: This dataset contains borehole forensic pumping test data, capturing key
   parameters related to groundwater extraction, borehole performance, and water quality
@@ -27,7 +27,7 @@ authors:
   given-names: Paul
 repository-code: https://github.com/openwashdata/boreholeforensicspumpingtest
 url: https://github.com/openwashdata/boreholeforensicspumpingtest
-date-released: '2025-03-05'
+date-released: '2026-12-09'
 contact:
 - family-names: Mhango
   given-names: Emmanuel

@@ -14,6 +14,10 @@ library(lubridate)
 library(stringi)
 
 # Read data
+# The raw file in this repository is a reduced file: latitude and longitude
+# are rounded to two decimal places (about 1 km), and text that tied a water
+# point to the home or business of a private person is replaced by a neutral
+# label ("Near a private house"). The precise raw file is not published.
 data_in <- readr::read_csv("data-raw/Borehole Forensics 4 - Pumping Test.csv",
                            locale = readr::locale(encoding = "UTF-8"))
 
@@ -69,6 +73,16 @@ boreholeforensicspumpingtest <- boreholeforensicspumpingtest |>
     dwl_at_max_rate = dwl_at_maximum_pumping_rate,
     borehole_passed = did_the_borehole_pass_a_pumping_test,
     other_borehole_pass_reason = specify_other_borehole_pass_a_pumping_test
+  )
+
+# Reduce location precision
+# Coordinates are published at two decimal places (about 1 km). The step is
+# repeated here so that the package data can never hold more precise values
+# than that, whatever the raw file contains.
+boreholeforensicspumpingtest <- boreholeforensicspumpingtest |>
+  mutate(
+    latitude = round(latitude, 2),
+    longitude = round(longitude, 2)
   )
 
 # Export Data

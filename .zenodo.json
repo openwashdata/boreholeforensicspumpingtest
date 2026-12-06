@@ -1,0 +1,35 @@
+{
+  "title": "Borehole Forensics 4 - Pumping Test Data 2018-2024",
+  "description": "<p>This dataset contains borehole forensic pumping test data, capturing key parameters related to groundwater extraction, borehole performance, and water quality assessments. It includes information on the test conditions, water levels, pumping rates, flow measurement methods, and water quality indicators such as pH, turbidity, and electrical conductivity. The dataset also documents permissions granted for testing, equipment used, and observations on borehole performance.<\/p><p>Explore the data on a curated website: <a href=\"https://openwashdata.github.io/boreholeforensicspumpingtest/\">https://openwashdata.github.io/boreholeforensicspumpingtest/<\/a><\/p>",
+  "upload_type": "dataset",
+  "creators": [
+    {
+      "name": "Mhango, Emmanuel",
+      "orcid": "0000-0003-3197-6244"
+    },
+    {
+      "name": "Paterson, Finlay"
+    },
+    {
+      "name": "Kumpukwe, Paul"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "version": "0.1.1",
+  "communities": [
+    {
+      "identifier": "openwashdata"
+    }
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/openwashdata/boreholeforensicspumpingtest",
+      "relation": "isSupplementTo"
+    },
+    {
+      "identifier": "https://openwashdata.github.io/boreholeforensicspumpingtest/",
+      "relation": "isDocumentedBy",
+      "resource_type": "other"
+    }
+  ]
+}

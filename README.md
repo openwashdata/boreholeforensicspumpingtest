@@ -10,8 +10,6 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.15800110.svg)](https://zenodo.org/doi/10.5281/zenodo.15800110)
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.15800110.svg)](https://zenodo.org/doi/10.5281/zenodo.15800110)
-
 <!-- badges: end -->
 
 This dataset contains borehole forensic pumping test data, capturing key
@@ -83,6 +81,12 @@ file from the table below.
 The package provides access to the Borehole Forensics 4 - Pumping Test
 conducted between 2018 and 2024
 
+Since version 0.1.1 the data are published in a reduced form to protect
+private persons: `latitude` and `longitude` are rounded to two decimal
+places (about 1 km), and text in `name` and `description` that referred
+to a private person is replaced by a neutral label. The raw file in
+`data-raw/` is the reduced file.
+
 ``` r
 library(boreholeforensicspumpingtest)
 ```
@@ -99,7 +103,7 @@ boreholeforensicspumpingtest |>
   gt::as_raw_html()
 ```
 
-<div id="goofzbqphs" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<div id="xjwzvwygdw" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
   &#10;  <table class="gt_table" data-quarto-disable-processing="false" data-quarto-bootstrap="false" style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; display: table; border-collapse: collapse; line-height: normal; margin-left: auto; margin-right: auto; color: #333333; font-size: 16px; font-weight: normal; font-style: normal; background-color: #FFFFFF; width: auto; border-top-style: solid; border-top-width: 2px; border-top-color: #A8A8A8; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #A8A8A8; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3;" bgcolor="#FFFFFF">
   <thead style="border-style: none;">
     <tr class="gt_col_headings" style="border-style: none; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3;">
@@ -283,8 +287,7 @@ boreholeforensicspumpingtest |>
 <td headers="other_borehole_pass_reason" class="gt_row gt_center" style="border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; text-align: center;" valign="middle" align="center">NA</td>
 <td headers="comments_on_pumping_test" class="gt_row gt_left" style="border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; text-align: left;" valign="middle" align="left">Generator turned off due to fault near end of third step.</td></tr>
   </tbody>
-  &#10;  
-</table>
+  &#10;</table>
 </div>
 
 For an overview of the variable names, see the following table.
@@ -370,7 +373,8 @@ numeric
 
 <td style="text-align:left;">
 
-Latitude coordinate of the water point.
+Latitude of the water point in decimal degrees, rounded to two decimal
+places (about 1 km).
 </td>
 
 </tr>
@@ -389,7 +393,8 @@ numeric
 
 <td style="text-align:left;">
 
-Longitude coordinate of the water point.
+Longitude of the water point in decimal degrees, rounded to two decimal
+places (about 1 km).
 </td>
 
 </tr>
@@ -408,7 +413,8 @@ character
 
 <td style="text-align:left;">
 
-Name of the water point or borehole.
+Name of the water point or borehole. A name that was the name of a
+private person is replaced by “Borehole (name withheld)”.
 </td>
 
 </tr>
@@ -446,7 +452,9 @@ character
 
 <td style="text-align:left;">
 
-A brief description of the water point.
+A brief description of where the water point is. Text that referred to
+the home or business of a private person is replaced by a neutral label,
+for example “Near a private house”.
 </td>
 
 </tr>
@@ -1192,7 +1200,7 @@ ggplot(boreholeforensicspumpingtest, aes(x = year, y = static_water_level)) +
   )
 ```
 
-<img src="man/figures/README-unnamed-chunk-7-1.png" width="100%" style="display: block; margin: auto;" />
+<img src="man/figures/README-unnamed-chunk-7-1.png" alt="" width="100%" style="display: block; margin: auto;" />
 
 ## License
 
@@ -1207,24 +1215,23 @@ Please cite this package using:
 
 ``` r
 citation("boreholeforensicspumpingtest")
-#> Um Paket 'boreholeforensicspumpingtest' in Publikationen zu zitieren,
-#> nutzen Sie bitte:
+#> To cite package 'boreholeforensicspumpingtest' in publications use:
 #> 
-#>   Mhango E, Paterson F, Kumpukwe P (2025).
+#>   Mhango E, Paterson F, Kumpukwe P (2026).
 #>   "boreholeforensicspumpingtest: Borehole Forensics 4 - Pumping Test
 #>   Data 2018-2024." doi:10.5281/zenodo.15800110
-#>   <https://doi.org/10.5281/zenodo.15800110>,
+#>   <https://doi.org/10.5281/zenodo.15800110>.
 #>   <https://github.com/openwashdata/boreholeforensicspumpingtest>.
 #> 
-#> Ein BibTeX-Eintrag für LaTeX-Benutzer ist
+#> A BibTeX entry for LaTeX users is
 #> 
-#>   @Misc{mhango_etall:2025,
+#>   @Misc{mhango_etall:2026,
 #>     title = {boreholeforensicspumpingtest: Borehole Forensics 4 - Pumping Test Data 2018-2024},
 #>     author = {Emmanuel Mhango and Finlay Paterson and Paul Kumpukwe},
-#>     year = {2025},
+#>     year = {2026},
 #>     doi = {10.5281/zenodo.15800110},
 #>     url = {https://github.com/openwashdata/boreholeforensicspumpingtest},
 #>     abstract = {This dataset contains borehole forensic pumping test data, capturing key parameters related to groundwater extraction, borehole performance, and water quality assessments. It includes information on the test conditions, water levels, pumping rates, flow measurement methods, and water quality indicators such as pH, turbidity, and electrical conductivity. The dataset also documents permissions granted for testing, equipment used, and observations on borehole performance.},
-#>     version = {0.1.0},
+#>     version = {0.1.1},
 #>   }
 ```

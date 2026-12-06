@@ -109,6 +109,12 @@ read_csv("data-raw/dictionary.csv") |>
 
 The package provides access to the Borehole Forensics 4 - Pumping Test conducted between 2018 and 2024
 
+Since version 0.1.1 the data are published in a reduced form to protect
+private persons: `latitude` and `longitude` are rounded to two decimal
+places (about 1 km), and text in `name` and `description` that referred
+to a private person is replaced by a neutral label. The raw file in
+`data-raw/` is the reduced file.
+
 ```{r}
 library(boreholeforensicspumpingtest)
 ```

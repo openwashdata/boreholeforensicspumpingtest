@@ -12,3 +12,5 @@
 ^\.github$
 ^_brand\.yml$
 ^logos$
+^\.Rhistory$
+^\.zenodo\.json$
